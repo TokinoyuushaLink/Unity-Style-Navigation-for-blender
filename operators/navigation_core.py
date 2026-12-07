@@ -11,8 +11,10 @@ import sys
 
 _IS_MAC = sys.platform == "darwin"
 
-# ADDON_PACKAGE：从__package__推算（navigation_core在operators/内，去掉两级）
-ADDON_PACKAGE = __package__.split(".")[0]
+# ADDON_PACKAGE：从__package__推算（navigation_core在operators/内，去掉两级)
+# KeyError: 'bpy_prop_collection[key]: key "bl_ext" not found'
+# ADDON_PACKAGE = __package__.split(".")[0]
+ADDON_PACKAGE = ".".join(__package__.split(".")[:3]) if __package__.startswith("bl_ext.") else __package__.split(".")
 
 # 状态栏数据总线（定义在此处，operators/__init__.py从这里re-export）
 _statusbar_state = {
